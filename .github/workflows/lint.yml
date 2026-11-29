@@ -1,0 +1,25 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # ShellCheck ships on the ubuntu runner image. Warnings and errors
+      # fail; style notes (unquoted single-token variables) stay advisory.
+      - name: Run ShellCheck
+        run: |
+          shellcheck --version
+          shellcheck --severity=warning bootstrap.sh entrypoint.sh scripts/*.sh scripts/lib/*.sh

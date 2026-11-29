@@ -1,4 +1,8 @@
 [![Build and Publish Ceph AIO](https://github.com/benemon/ceph-aio/actions/workflows/build-and-publish.yml/badge.svg)](https://github.com/benemon/ceph-aio/actions/workflows/build-and-publish.yml)
+[![Lint](https://github.com/benemon/ceph-aio/actions/workflows/lint.yml/badge.svg)](https://github.com/benemon/ceph-aio/actions/workflows/lint.yml)
+[![CodeQL](https://github.com/benemon/ceph-aio/actions/workflows/codeql.yml/badge.svg)](https://github.com/benemon/ceph-aio/actions/workflows/codeql.yml)
+[![Scorecard](https://github.com/benemon/ceph-aio/actions/workflows/scorecard.yml/badge.svg)](https://github.com/benemon/ceph-aio/actions/workflows/scorecard.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/benemon/ceph-aio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/benemon/ceph-aio)
 
 # Ceph All-in-One Development Container
 
