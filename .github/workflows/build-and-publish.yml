@@ -74,14 +74,26 @@ jobs:
 
       - name: Discover Ceph versions
         id: get-versions
+        # The dispatch input reaches the matrix and every later run script,
+        # so it is passed as data and held to the Ceph tag shape.
+        env:
+          CEPH_VERSIONS_INPUT: ${{ inputs.ceph_versions }}
         run: |
           # Tag filtering and matrix conversion are unit-tested in tests/unit/
           source scripts/lib/config.sh
 
           # If manual workflow with specific versions
-          if [ -n "${{ inputs.ceph_versions }}" ]; then
-            echo "Using manually specified versions: ${{ inputs.ceph_versions }}"
-            VERSIONS="${{ inputs.ceph_versions }}"
+          if [ -n "$CEPH_VERSIONS_INPUT" ]; then
+            IFS=',' read -ra REQUESTED <<< "$CEPH_VERSIONS_INPUT"
+            for v in "${REQUESTED[@]}"; do
+              v="${v//[[:space:]]/}"
+              if ! [[ "$v" =~ ^v[0-9]+(\.[0-9]+){0,2}$ ]]; then
+                echo "Error: '$v' is not a Ceph version tag (expected e.g. v19 or v19.2.3)"
+                exit 1
+              fi
+            done
+            echo "Using manually specified versions: $CEPH_VERSIONS_INPUT"
+            VERSIONS="$CEPH_VERSIONS_INPUT"
           else
             # Discover latest stable releases using skopeo
             echo "Discovering latest Ceph releases from Quay.io..."
