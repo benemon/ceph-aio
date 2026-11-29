@@ -194,6 +194,25 @@ Generates a workflow summary showing:
 - Test results
 - Publication status
 
+### Job 5: e2e gate
+On pushes and pull requests, the `e2e` job passes only when version
+discovery and every e2e matrix lane (standard and arbitrary-UID) passed.
+The matrix job names carry the discovered Ceph versions and change as
+releases roll forward, so the branch ruleset requires this one stable
+check instead.
+
+## Other Workflows
+
+| Workflow | Runs on | Checks |
+|----------|---------|--------|
+| `lint.yml` | push, pull request | ShellCheck over `bootstrap.sh`, `entrypoint.sh` and `scripts/`; warnings and errors fail |
+| `codeql.yml` | push, pull request, weekly | CodeQL for the Python e2e suite and the workflows themselves |
+| `dependency-review.yml` | pull request | New dependencies with a known vulnerability or a denied licence |
+| `scorecard.yml` | push to main, weekly | OpenSSF Scorecard, published to the badge in the README |
+
+Pull requests to `main` must pass `unit-tests`, `e2e`, `ShellCheck`,
+`Analyze (python)`, `Analyze (actions)` and `dependency-review`.
+
 ## Image Tags
 
 Published images use a dual tagging strategy:
@@ -372,6 +391,9 @@ If you need to build specific versions:
    - Shorthand tags: `v19,v18,v17` (recommended - auto-tracks patches)
    - Specific patches: `v19.2.3,v18.2.7` (locks to exact versions)
 
+   Any entry that is not a Ceph version tag (`vNN`, `vNN.N` or `vNN.N.N`)
+   fails the discover step before anything is built.
+
 ### How It Works
 
 The discovery is based entirely on what's available in the container registry:
@@ -414,7 +436,7 @@ BATS test in `tests/unit/`.
 2. **Limit Permissions**: Grant only write permissions to the specific repository
 3. **Rotate Secrets**: Periodically rotate Quay.io tokens
 4. **Review Logs**: Regularly check workflow logs for security issues
-5. **Pin Actions**: Consider pinning GitHub Actions to specific commits for reproducibility
+5. **Pinned Actions**: Every action is pinned to a commit SHA with its version in a trailing comment; Dependabot keeps the pins current
 
 ## Troubleshooting
 
