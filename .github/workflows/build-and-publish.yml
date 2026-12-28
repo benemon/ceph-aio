@@ -58,7 +58,7 @@ jobs:
       # Dependabot-triggered runs get a read-only token and cannot
       # create check runs, so skip the reporter there
       - name: Publish unit test report
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         if: (success() || failure()) && github.actor != 'dependabot[bot]'
         with:
           name: Unit tests (bats)
@@ -176,7 +176,7 @@ jobs:
         timeout-minutes: 15
 
       - name: Publish arbitrary-UID e2e test report
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         if: (success() || failure()) && github.actor != 'dependabot[bot]'
         with:
           name: e2e tests (arbitrary UID, ${{ matrix.ceph_version }})
@@ -341,7 +341,7 @@ jobs:
       # dependabot-triggered runs get a read-only token and cannot
       # create check runs, so skip the reporter there
       - name: Publish e2e test report
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         if: (success() || failure()) && github.actor != 'dependabot[bot]'
         with:
           name: e2e tests (${{ matrix.ceph_version }})
